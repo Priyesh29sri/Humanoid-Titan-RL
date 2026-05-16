@@ -1,0 +1,68 @@
+# ============================================================
+# config.yaml — Central Configuration for GAIL Project
+# ============================================================
+# Every hyperparameter lives here so you NEVER hardcode values
+# in your code. Change behavior by editing this file only.
+# ============================================================
+
+# ── Environment ─────────────────────────────────────────────
+env:
+  name: "HumanoidBulletEnv-v0"   # PyBullet humanoid environment
+  render: false                   # Set true to open GUI window
+  seed: 42                        # Random seed for reproducibility (None = random each time)
+  max_episode_steps: 1000         # Max steps per episode
+
+# ── PPO Hyperparameters ──────────────────────────────────────
+# PPO = Proximal Policy Optimization (our policy / generator)
+ppo:
+  lr_actor: 3.0e-4               # Learning rate for actor network
+  lr_critic: 1.0e-4              # Learning rate for critic network
+  gamma: 0.99                    # Discount factor (how much to value future rewards)
+  lam: 0.95                      # GAE lambda (bias-variance trade-off for advantage)
+  clip_eps: 0.2                  # PPO clipping epsilon (keeps updates stable)
+  epochs: 10                     # Number of optimization epochs per rollout
+  batch_size: 64                 # Mini-batch size for gradient updates
+  entropy_coef: 0.0005           # FIX: Very low — policy is converging, stop exploring noisily
+  value_loss_coef: 0.5           # Weight of critic loss in total loss
+  max_grad_norm: 0.5             # Gradient clipping (prevents exploding gradients)
+  target_kl: 0.015               # Stop PPO update early if KL divergence exceeds this
+
+# ── GAIL Hyperparameters ─────────────────────────────────────
+# GAIL uses a discriminator to replace environment rewards
+gail:
+  lr_discriminator: 3.0e-4      # Learning rate for discriminator
+  disc_epochs: 5                 # Discriminator update epochs per rollout
+  disc_batch_size: 64            # Discriminator mini-batch size
+  disc_hidden_size: 256          # Hidden units in discriminator MLP
+  reward_scale: 1.0              # Scale applied to GAIL reward signal
+  gradient_penalty: true         # Gradient penalty for training stability (WGAN-GP style)
+  gp_lambda: 10.0                # Gradient penalty coefficient
+
+# ── Training ────────────────────────────────────────────────
+training:
+  total_timesteps: 10_500_000    # ~3 Hours of pure PPO training
+  rollout_steps: 4096            # INCREASED: 4096 gives richer batches (covers multiple full episodes)
+  log_interval: 10               # Log to console every N updates
+  save_interval: 50              # Save checkpoint every N updates
+  eval_interval: 100             # Run evaluation episodes every N updates
+  eval_episodes: 5               # Number of episodes per evaluation
+
+# ── Expert Data ──────────────────────────────────────────────
+# Where pre-collected expert demonstration trajectories are stored
+expert:
+  data_path: "data/expert_trajectories.npz"  # Original dummy generator path
+  num_trajectories: 20           # How many expert episodes to use
+  use_phuma: false               # Disabled to ignore bad kinematic data
+  phuma_data_path: "/Users/priyeshsrivastava/Downloads/data/g1"
+
+# ── Paths ────────────────────────────────────────────────────
+paths:
+  checkpoint_dir: "checkpoints/"
+  log_dir: "logs/"
+  plot_dir: "logs/plots/"
+
+# ── Network Architecture ─────────────────────────────────────
+network:
+  actor_hidden: [256, 256]       # Actor MLP hidden layer sizes
+  critic_hidden: [256, 256]      # Critic MLP hidden layer sizes
+  activation: "tanh"             # Activation function (tanh works well for continuous)

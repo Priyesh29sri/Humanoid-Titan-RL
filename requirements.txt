@@ -1,0 +1,27 @@
+# ============================================================
+# GAIL Humanoid Locomotion — Requirements
+# ============================================================
+
+# Core RL & Simulation
+pybullet==3.2.6               # Physics simulator
+pybullet-envs-gymnasium        # Humanoid gym environment (gymnasium fork)
+gymnasium==0.29.1              # Modern OpenAI Gym API
+
+# Deep Learning
+torch>=2.0.0                   # PyTorch for neural networks
+torchvision>=0.15.0            # Utility transforms
+
+# Numerical & Data
+numpy>=1.24.0                  # Array operations
+scipy>=1.10.0                  # Scientific computing
+
+# Visualization & Logging
+matplotlib>=3.7.0              # Training plots
+tensorboard>=2.13.0            # Live training dashboard
+pandas>=2.0.0                  # CSV logging / data handling
+tqdm>=4.65.0                   # Progress bars
+
+# Utilities
+pyyaml>=6.0                    # Config file support
+imageio>=2.31.0                # Saving rendered frames as GIF/MP4
+imageio-ffmpeg>=0.4.8          # FFmpeg backend for imageio

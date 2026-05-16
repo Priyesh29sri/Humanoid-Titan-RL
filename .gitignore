@@ -1,0 +1,28 @@
+# --- Python ---
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Logs & Artifacts ---
+*.log
+logs/tb/
+checkpoints/disc_step_*
+checkpoints/policy_step_*
+checkpoints/obs_rms_step_*
+
+# Keep only final results
+!checkpoints/policy_final.pt
+!checkpoints/obs_rms_final.npz
+!logs/plots/training_dashboard.png
+!logs/videos/humanoid_evaluation_hd.mp4
+
+# --- System ---
+.DS_Store
+.env
+
+# --- Scratch Scripts ---
+test_aesthetics.py
+test_render.py
+setup_check.py
+test_render.py
